@@ -7,6 +7,7 @@ from typing import TypedDict
 
 
 GPX_NS = 'http://www.topografix.com/GPX/1/1'
+CREATOR = 'https://github.com/alex9446/osm2cai2gpx'
 ET.register_namespace('', GPX_NS)
 
 
@@ -55,7 +56,7 @@ def convert_geojson_to_gpx(input_file: Path, output_file: Path) -> None:
         data: GeoJSON = json.load(file)
 
     gpx = ET.Element(
-        tag('gpx'), {'version': '1.1', 'creator': 'GeoJSON to GPX'}
+        tag('gpx'), {'version': '1.1', 'creator': CREATOR}
     )
 
     for feature in data['features']:
